@@ -61,7 +61,10 @@ spots.forEach((b,i)=>b.onclick=()=>{
   const g=gameOf(match);if(g.status!=='playing')return;
   if(!myTurn(g)){feedback(room?.connected?'Wait for your turn.':'Connect both players to begin.');return;}
   if(g.capture){submit({type:'capture',at:i});return;}
-  if(g.phase==='move'&&g.board[i]===g.turn){selected=selected===i?null:i;feedback(destinations(g,i).length?'':'This piece is blocked. Choose a different one.');render();}
+  if(g.phase==='move'&&g.board[i]===g.turn){
+    if(!destinations(g,i).length){feedback('This piece is blocked. Choose a different one.');return;}
+    selected=selected===i?null:i;feedback();render();
+  }
   else if(g.board[i]!==0)feedback('That point is occupied. Choose an empty one.');
   else if(g.phase==='move'&&selected===null)feedback('Select one of your own pieces first.');
   else submit({type:'move',from:selected,to:i});
